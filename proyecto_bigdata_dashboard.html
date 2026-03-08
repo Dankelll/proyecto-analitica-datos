@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura Big Data y Analítica Comercial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+body{
+font-family:'Inter',sans-serif;
+margin:0;
+background:#0f172a;
+color:#e2e8f0;
+}
+
+header{
+text-align:center;
+padding:60px;
+background:linear-gradient(135deg,#1e293b,#020617);
+animation:fadeIn 1s ease-in-out;
+}
+
+h1{
+font-size:42px;
+}
+
+nav{
+background:#020617;
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:#94a3b8;
+margin:0 15px;
+text-decoration:none;
+font-weight:600;
+}
+
+nav a:hover{
+color:white;
+}
+
+section{
+max-width:1200px;
+margin:auto;
+padding:60px 20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.chart-box{
+background:#020617;
+padding:20px;
+border-radius:10px;
+transition:transform .3s;
+}
+
+.chart-box:hover{
+transform:translateY(-5px);
+}
+
+#map{
+height:400px;
+border-radius:10px;
+}
+
+footer{
+background:#020617;
+text-align:center;
+padding:30px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Plataforma de Analítica Comercial y Arquitectura Big Data</h1>
+<p>Proyecto de Ingeniería de Datos Empresarial</p>
+</header>
+
+<nav>
+<a href="#etl">Arquitectura</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#mapa">Mapa Comercial</a>
+<a href="#equipo">Equipo</a>
+</nav>
+
+<section id="etl">
+<h2>Arquitectura Big Data</h2>
+
+<svg width="100%" height="260">
+
+<rect x="20" y="90" width="180" height="70" fill="#2563eb"/>
+<text x="110" y="130" fill="white" text-anchor="middle">Fuentes de Datos</text>
+
+<rect x="260" y="90" width="180" height="70" fill="#9333ea"/>
+<text x="350" y="130" fill="white" text-anchor="middle">ETL / Talend</text>
+
+<rect x="500" y="90" width="180" height="70" fill="#22c55e"/>
+<text x="590" y="130" fill="white" text-anchor="middle">Data Lake</text>
+
+<rect x="740" y="90" width="180" height="70" fill="#f59e0b"/>
+<text x="830" y="130" fill="white" text-anchor="middle">Data Warehouse</text>
+
+<line x1="200" y1="125" x2="260" y2="125" stroke="white"/>
+<line x1="440" y1="125" x2="500" y2="125" stroke="white"/>
+<line x1="680" y1="125" x2="740" y2="125" stroke="white"/>
+
+</svg>
+
+<p>
+La arquitectura propuesta integra múltiples fuentes de datos empresariales mediante procesos ETL.
+Los datos son almacenados en un Data Lake para procesamiento masivo y posteriormente organizados
+en un Data Warehouse para análisis empresarial y visualización mediante herramientas de Business Intelligence.
+</p>
+
+</section>
+
+<section id="dashboard">
+
+<h2>Dashboard Analítico Comercial</h2>
+
+<div class="grid">
+
+<div class="chart-box">
+<canvas id="ventas"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="clientes"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="crecimiento"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="regiones"></canvas>
+</div>
+
+</div>
+
+</section>
+
+<section id="mapa">
+
+<h2>Mapa de Ventas</h2>
+
+<div id="map"></div>
+
+</section>
+
+<section id="equipo">
+
+<h2>Integrante</h2>
+
+<p><strong>Daniel Tobar</strong></p>
+<p>Universidad Católica de Colombia</p>
+
+</section>
+
+<footer>
+Proyecto de Analítica de Datos y ETL
+</footer>
+
+<script>
+
+new Chart(document.getElementById('ventas'),{
+type:'bar',
+data:{
+labels:['Ene','Feb','Mar','Abr','May','Jun'],
+datasets:[{
+label:'Ventas',
+data:[12000,19000,30000,25000,32000,41000]
+}]
+}
+});
+
+new Chart(document.getElementById('clientes'),{
+type:'line',
+data:{
+labels:['Ene','Feb','Mar','Abr','May','Jun'],
+datasets:[{
+label:'Clientes nuevos',
+data:[50,90,120,150,200,240]
+}]
+}
+});
+
+new Chart(document.getElementById('crecimiento'),{
+type:'line',
+data:{
+labels:['2020','2021','2022','2023','2024'],
+datasets:[{
+label:'Crecimiento (%)',
+data:[5,12,18,25,32]
+}]
+}
+});
+
+new Chart(document.getElementById('regiones'),{
+type:'pie',
+data:{
+labels:['Bogotá','Medellín','Cali','Barranquilla'],
+datasets:[{
+data:[40,25,20,15]
+}]
+}
+});
+
+var map = L.map('map').setView([4.65,-74.05],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+L.marker([4.65,-74.05]).addTo(map).bindPopup("Ventas Bogotá");
+L.marker([6.25,-75.56]).addTo(map).bindPopup("Ventas Medellín");
+L.marker([3.45,-76.53]).addTo(map).bindPopup("Ventas Cali");
+L.marker([10.98,-74.78]).addTo(map).bindPopup("Ventas Barranquilla");
+
+</script>
+
+</body>
+</html>
